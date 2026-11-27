@@ -534,7 +534,7 @@
   addEventListener("scroll", onScroll, { passive: true });
   resize();
   var initId = (location.hash || "#pond").slice(1);
-  if (["pond", "projects", "gallery", "blog"].indexOf(initId) < 0) initId = "pond";
+  if (["pond", "projects"].indexOf(initId) < 0) initId = "pond";
   setActive(initId);
   if (initId !== "pond") {
     var ie = document.getElementById(initId);

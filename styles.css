@@ -15,6 +15,9 @@
   --pb: #c8257b;
   --card: rgba(245, 243, 239, .86);
   --media: rgba(24, 23, 21, .04);
+  --ph-line: rgba(24, 23, 21, .2);
+  --ph-line-h: rgba(24, 23, 21, .38);
+  --ph-bg: rgba(24, 23, 21, .025);
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -36,6 +39,9 @@
     --cht: rgba(255, 255, 255, .18);
     --card: rgba(0, 0, 0, .78);
     --media: rgba(255, 255, 255, .03);
+    --ph-line: rgba(255, 255, 255, .2);
+    --ph-line-h: rgba(255, 255, 255, .38);
+    --ph-bg: rgba(255, 255, 255, .025);
   }
 }
 
@@ -54,6 +60,9 @@
   --cht: rgba(255, 255, 255, .18);
   --card: rgba(0, 0, 0, .78);
   --media: rgba(255, 255, 255, .03);
+  --ph-line: rgba(255, 255, 255, .2);
+  --ph-line-h: rgba(255, 255, 255, .38);
+  --ph-bg: rgba(255, 255, 255, .025);
 }
 
 html {
@@ -284,52 +293,40 @@ nav button {
   position: relative;
   aspect-ratio: 16 / 10;
   width: 100%;
+  box-sizing: border-box;
   overflow: hidden;
-  background: #141416;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+  background: var(--ph-bg);
+  border: 1px solid var(--ph-line);
+  transition: border-color .25s, transform .35s cubic-bezier(.22, 1, .36, 1);
 }
 
 .proj-card:hover .proj-media,
 .proj-card:focus-visible .proj-media {
+  border-color: var(--ph-line-h);
+}
+
+.proj-card:not(.proj-empty):hover .proj-media,
+.proj-card:not(.proj-empty):focus-visible .proj-media {
   transform: scale(1.008);
 }
 
-.proj-media::after {
-  content: "";
+.proj-x {
   position: absolute;
   inset: 0;
-  opacity: .14;
+  width: 100%;
+  height: 100%;
+  display: block;
   pointer-events: none;
-  background-image: radial-gradient(rgba(255, 255, 255, .18) 1px, transparent 0);
-  background-size: 4px 4px;
-  mix-blend-mode: overlay;
 }
 
-.proj-m1 {
-  background: radial-gradient(circle at 22% 88%, rgba(77, 125, 255, .52), transparent 58%),
-              radial-gradient(circle at 82% 20%, rgba(255, 111, 184, .22), transparent 55%),
-              #121318;
+.proj-x line {
+  stroke: var(--ph-line);
+  stroke-width: 1;
+  transition: stroke .25s;
 }
 
-.proj-m2 {
-  background: radial-gradient(circle at 30% 82%, rgba(255, 111, 184, .46), transparent 58%),
-              radial-gradient(circle at 80% 24%, rgba(77, 125, 255, .28), transparent 55%),
-              #161218;
-}
-
-.proj-m3 {
-  background: radial-gradient(circle at 26% 85%, rgba(56, 178, 128, .44), transparent 58%),
-              radial-gradient(circle at 78% 18%, rgba(77, 125, 255, .2), transparent 55%),
-              #0e1513;
-}
-
-.proj-m4 {
-  background: radial-gradient(circle at 24% 88%, rgba(208, 132, 68, .5), transparent 58%),
-              radial-gradient(circle at 80% 22%, rgba(255, 111, 184, .18), transparent 55%),
-              #161412;
+.proj-card:hover .proj-x line {
+  stroke: var(--ph-line-h);
 }
 
 .proj-media img,
@@ -340,14 +337,6 @@ nav button {
   height: 100%;
   object-fit: cover;
   display: block;
-}
-
-.proj-ph {
-  position: relative;
-  z-index: 1;
-  font: 600 clamp(22px, 2.6vw, 36px)/1.1 "Helvetica Neue", Helvetica, Arial, sans-serif;
-  letter-spacing: -.02em;
-  color: rgba(255, 255, 255, .78);
 }
 
 .proj-cap {
